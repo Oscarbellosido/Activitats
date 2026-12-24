@@ -69,6 +69,7 @@ npx serve .                            # i obre http://localhost:3000
 | `data/activitats.json` | Les dades del dia (les escriu el workflow; no cal tocar-lo). |
 | `.github/workflows/actualitza.yml` | L'actualització diària. |
 | `sw.js`, `manifest.json`, `icon-*.png` | Instal·lació al mòbil i funcionament sense connexió. |
+| `lib/` | Biblioteques de la pàgina, còpies exactes de npm: Leaflet (el mapa). |
 
 ## Ampliar fonts
 Crea `scripts/fonts/<nom>.mjs` que exporti `nom`, `etiqueta` i `baixaFont(avui, límit)` (mateix format que les altres) i
@@ -82,5 +83,8 @@ Les fonts es baixen alhora (Promise.all); la més lenta (Guia, ~23 min) marca la
 
 ## Notes
 - El repo és PÚBLIC: mai hi posis claus, correus personals ni secrets.
+- La pàgina no carrega codi de cap altra web (la `Content-Security-Policy` del començament d'`index.html` ho bloqueja): totes les apps
+  d'oscarbellosido.github.io comparteixen la memòria del navegador, i el codi de fora la podria llegir. Si cal una biblioteca nova, se'n posa una
+  còpia a `lib/`, amb la versió al nom de la carpeta, i s'afegeix a `ESTATICS` de `sw.js`.
 - La carpeta d'usuari `C:\Users\Carles` també és un repo git: aquesta carpeta té el seu propi `.git`. No facis `git add .` fora d'aquí.
 - Canvis a `index.html` → `git push` (publica a GitHub Pages). Recorda fer `git pull` abans: el workflow fa un commit cada dia.

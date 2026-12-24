@@ -1,6 +1,7 @@
 // Service worker: l'app s'instal·la al mòbil i funciona sense connexió amb l'última agenda baixada.
 const CACHE = 'activitats-v1';
-const ESTATICS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const ESTATICS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
+  './lib/leaflet-1.9.4/leaflet.css', './lib/leaflet-1.9.4/leaflet.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ESTATICS)).catch(() => {}));

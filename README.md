@@ -69,6 +69,7 @@ npx serve .                            # i obre http://localhost:3000
 | `data/activitats.json` | Les dades del dia (les escriu el workflow; no cal tocar-lo). |
 | `.github/workflows/actualitza.yml` | L'actualització diària. |
 | `sw.js`, `manifest.json`, `icon-*.png` | Instal·lació al mòbil i funcionament sense connexió. |
+| `lib/` | Biblioteques de la pàgina, còpies exactes de npm: Leaflet (el mapa). |
 
 ## Ampliar fonts
 Crea `scripts/fonts/<nom>.mjs` que exporti `nom`, `etiqueta` i `baixaFont(avui, límit)` (mateix format que les altres) i
